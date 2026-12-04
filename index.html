@@ -2,167 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datatron: A World Without Data</title>
+<meta name="description" content="One morning, all the data disappeared. Help a small robot called Datatron learn how data works and switch the world back on.">
+<meta name="theme-color" content="#050c46">
+<meta property="og:title" content="Datatron: A World Without Data">
+<meta property="og:image" content="datatron.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='15' ry='12.5' fill='%23e3e4fc' stroke='%23050c46' stroke-width='2'/%3E%3Cpath d='M9 18q7 4 14 0' fill='none' stroke='%23050c46' stroke-width='1.5'/%3E%3Ccircle cx='9' cy='17' r='2.6' fill='%23050c46'/%3E%3Ccircle cx='23' cy='17' r='2.6' fill='%23050c46'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800&family=Pixelify+Sans:wght@500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="hero-grid"></div>
+<!-- Shared paint for every drawing of Datatron -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f4ff"/><stop offset=".55" stop-color="#dcdffc"/><stop offset="1" stop-color="#bdb6f3"/>
+    </linearGradient>
+    <clipPath id="clip-head"><ellipse cx="611" cy="246" rx="276" ry="219"/></clipPath>
+    <clipPath id="clip-body"><path d="M425 455C320 490 290 590 300 690C320 880 450 1038 612 1038C774 1038 904 880 924 690C934 590 904 490 799 455Z"/></clipPath>
+  </defs>
+</svg>
+
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="hud">
+  <a class="brand" href="#hero"><span class="brand-head" data-head></span>Datatron</a>
+  <nav aria-label="Chapters">
+    <a href="#hero">The morning</a>
+    <a href="#story">Waking up</a>
+    <a href="#dashboard">The labs</a>
+    <a href="#core">The big picture</a>
+    <a href="#ending">The end</a>
+  </nav>
+  <a class="power" href="#dashboard">
+    <span class="power-text">0 of 4 labs on</span>
+    <span class="cells" aria-hidden="true"><i data-cell="nlp"></i><i data-cell="genai"></i><i data-cell="cv"></i><i data-cell="nn"></i></span>
+  </a>
+</header>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main>
 
 <!-- ================= HERO ================= -->
-<section id="hero">
-  <a class="section-next" href="#story">Next chapter <span aria-hidden="true">&darr;</span></a>
-  <div class="hero-content">
-    <span class="eyebrow">A story about data</span>
-    <img class="bot bot-hero-image" id="bot-hero" src="datatron.png" alt="Datatron, a friendly robot">
+<section id="hero" class="chapter">
+  <div class="hero-copy">
+    <div class="moon" aria-hidden="true"></div>
     <h1>One morning, all the data disappeared in the world.</h1>
-    <p class="lede">Meet Datatron. It woke up in a world with no maps, no playlists, no recommendations; and it needs your help to understand what data actually does.</p>
+    <p class="lede">Meet Datatron. It woke up in a world with no maps, no playlists, no recommendations, and it needs your help to understand what data actually does.</p>
+    <button class="btn primary" id="wake" type="button">Wake Datatron up</button>
   </div>
-  <div class="scroll-cue">SCROLL TO BEGIN <span>&darr;</span></div>
-</section>
-
-<!-- ================= STORY ================= -->
-<section id="story">
-  <a class="section-next" href="#dashboard">Next chapter <span aria-hidden="true">&darr;</span></a>
-  <span class="eyebrow">Chapter one</span>
-  <h2 style="font-size:clamp(26px,4vw,36px); margin:12px 0 10px;">What Datatron woke up to</h2>
-
-  <div class="beat">
-    <svg class="bot" viewBox="0 0 200 240" style="width:90px;" role="img" aria-label="Datatron looking confused">
-      <ellipse class="bot-outline bot-body" cx="100" cy="70" rx="42" ry="36"/>
-      <circle cx="78" cy="63" r="5" fill="#2B2A3D"/>
-      <circle cx="122" cy="67" r="5" fill="#2B2A3D"/>
-      <path class="bot-outline" d="M82 92 q18 -8 36 2" fill="none"/>
-      <path class="bot-outline bot-body" d="M55 105 q45 -18 90 0 q10 70 -45 100 q-55 -30 -45 -100 Z"/>
-      <rect class="bot-outline bot-screen" x="76" y="140" width="48" height="30" rx="4"/>
-      <text x="100" y="159" text-anchor="middle" class="bot-screen-text">???</text>
-    </svg>
-    <div>
-      <p>Datatron opened its eyes and blinked. The map on the wall showed nothing. His Spotify had no songs to suggest. Every screen was blank.</p>
-      <span class="cap">Without data, even simple tools stop working.</span>
-    </div>
-  </div>
-
-  <div class="beat">
-    <svg class="bot" viewBox="0 0 200 240" style="width:90px;" role="img" aria-label="Datatron thinking">
-      <ellipse class="bot-outline bot-body" cx="100" cy="70" rx="42" ry="36"/>
-      <path class="bot-outline" d="M72 63 h16 M112 63 h16" stroke-linecap="round"/>
-      <path class="bot-outline" d="M84 92 q16 6 32 0" fill="none"/>
-      <path class="bot-outline bot-body" d="M55 105 q45 -18 90 0 q10 70 -45 100 q-55 -30 -45 -100 Z"/>
-      <rect class="bot-outline bot-screen" x="76" y="140" width="48" height="30" rx="4"/>
-      <text x="100" y="159" text-anchor="middle" class="bot-screen-text">? ! ?</text>
-    </svg>
-    <div>
-      <p>No app could guess what Datatron wanted to watch, buy, or hear next. Every recommendation, every prediction, every "you might also like" was gone.</p>
-      <span class="cap">Predictions come from patterns in old data.</span>
-    </div>
-  </div>
-
-  <div class="beat">
-    <svg class="bot" viewBox="0 0 200 240" style="width:90px;" role="img" aria-label="Datatron determined">
-      <ellipse class="bot-outline bot-body" cx="100" cy="70" rx="42" ry="36"/>
-      <path class="bot-outline" d="M74 65 l10 -4 M116 61 l10 4" stroke-linecap="round"/>
-      <path class="bot-outline" d="M80 90 q20 12 40 0" fill="none"/>
-      <path class="bot-outline bot-body" d="M55 105 q45 -18 90 0 q10 70 -45 100 q-55 -30 -45 -100 Z"/>
-      <rect class="bot-outline bot-screen" x="76" y="140" width="48" height="30" rx="4"/>
-      <text x="100" y="159" text-anchor="middle" class="bot-screen-text">LOAD..</text>
-    </svg>
-    <div>
-      <p>So Datatron made a decision: it would learn exactly how data works, one piece at a time, and get the world running again. That's where you come in.</p>
-      <span class="cap">Four labs. One mission. Let's start.</span>
-    </div>
+  <div class="scene night">
+    <div class="town" data-town></div>
+    <div class="drift" aria-hidden="true"></div>
+    <div class="tron hero-tron" data-tron="asleep" data-say="ZZZ"></div>
+    <noscript><img class="hero-tron" src="datatron.png" alt="Datatron, a friendly robot"></noscript>
   </div>
 </section>
 
-<!-- ================= DASHBOARD ================= -->
-<section id="dashboard">
-  <a class="section-next" href="#core">Next chapter <span aria-hidden="true">&darr;</span></a>
-  <span class="eyebrow">Chapter two &mdash; Datatron's lab</span>
-  <h2>Four ways data comes alive</h2>
-  <p class="intro">Data isn't just numbers in a spreadsheet. It quietly shapes what you see online every day &mdash; what you're shown, what gets suggested, what gets recognized. Try each lab below and see it happen in real time.</p>
-
-  <div class="grid4">
-
-    <div class="card">
-      <span class="tag">Language</span>
-      <h3>Guess my doodle</h3>
-      <p>Draw something simple. Watch a computer guess what it is, in real time, using drawings made by other people.</p>
-      <div class="btnrow">
-        <a class="btn primary" href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">Try Quick, Draw! &#8599;</a>
-        <button class="btn ghost" onclick="openModal('nlp')">How does data help?</button>
-      </div>
+<!-- ================= CHAPTER ONE ================= -->
+<section id="story" class="chapter">
+  <div class="wrap story-grid">
+    <div class="stage">
+      <div class="tron" id="story-tron" data-tron="confused" data-say="???"></div>
     </div>
+    <div class="beats">
+      <header class="chapter-head">
+        <p class="chapter-no">Chapter one</p>
+        <h2>What Datatron woke up to</h2>
+      </header>
 
-    <div class="card">
-      <span class="tag">Generative AI</span>
-      <h3>Mix two emoji</h3>
-      <p>Pick two emoji that have nothing in common. Watch the computer blend them into something brand new.</p>
-      <div class="btnrow">
-        <a class="btn primary" href="https://www.google.com/search?q=google+emoji+kitchen" target="_blank" rel="noopener">Try Emoji Kitchen &#8599;</a>
-        <button class="btn ghost" onclick="openModal('genai')">How does data help?</button>
-      </div>
+      <article class="beat" data-mood="confused" data-say="???">
+        <p class="tale">Datatron opened its eyes and blinked. The map on the wall showed nothing. Its Spotify had no songs to suggest. Every screen was blank.</p>
+        <div class="switch" role="group" aria-label="Choose a day">
+          <button type="button" data-day="yesterday" aria-pressed="false">Yesterday</button>
+          <button type="button" data-day="today" aria-pressed="true">This morning</button>
+        </div>
+        <div class="screens" id="screens" data-day="today">
+          <figure>
+            <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#bfe9c9"/><path d="M0 92Q50 76 84 94T160 88V120H0Z" fill="#7cc9f5"/><path d="M0 30H160M44 0V80M112 0V84" stroke="#fff" stroke-width="9"/><path d="M44 66V30H112" fill="none" stroke="#e8304f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="66" r="7" fill="#050c46"/><path d="M112 32c-9-11-12-13-12-18a12 12 0 0 1 24 0c0 5-3 7-12 18Z" fill="#e8304f"/></svg>
+            <figcaption><b>Map</b><span class="was">Home in 12 minutes</span><span class="now">No route</span></figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#3b1f7a"/><circle cx="56" cy="60" r="40" fill="#050c46"/><circle cx="56" cy="60" r="28" fill="none" stroke="#5b46a8" stroke-width="2"/><circle cx="56" cy="60" r="14" fill="#ffd35c"/><circle cx="56" cy="60" r="3" fill="#050c46"/><path d="M110 88V36L142 28V80" fill="none" stroke="#2ff3e4" stroke-width="6" stroke-linejoin="round"/><ellipse cx="102" cy="88" rx="10" ry="8" fill="#2ff3e4"/><ellipse cx="134" cy="80" rx="10" ry="8" fill="#2ff3e4"/></svg>
+            <figcaption><b>Music</b><span class="was">30 songs picked for you</span><span class="now">No songs</span></figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#ff8c61"/><circle cx="118" cy="38" r="18" fill="#ffe6a3"/><path d="M0 120L52 44L88 92L110 66L160 120Z" fill="#7a2f6f"/><circle cx="80" cy="62" r="24" fill="#fff"/><path d="M73 50V74L93 62Z" fill="#050c46"/></svg>
+            <figcaption><b>Shows</b><span class="was">Because you watched…</span><span class="now">Nothing to watch</span></figcaption>
+          </figure>
+        </div>
+        <p class="cap">Without data, even simple tools stop working.</p>
+      </article>
+
+      <article class="beat" data-mood="thinking" data-say="? ! ?">
+        <p class="tale">No app could guess what Datatron wanted to watch, buy, or hear next. Every recommendation, every prediction, every "you might also like" was gone.</p>
+        <div class="guesser" id="guesser">
+          <p class="task">Give Datatron some data. Tap the instruments you feel like hearing, as many times as you like. It will try to guess each tap before you make it.</p>
+          <div class="pads">
+            <button type="button" data-note="0"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="17" rx="18" ry="7"/><path d="M6 17V33C6 43 42 43 42 33V17M14 23V38M24 25V41M34 23V38M30 12L42 3M18 12L6 3"/></svg>Drum</button>
+            <button type="button" data-note="1"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M15 26V39M24 26V39M33 26V39"/><path d="M15 12V24M24 12V24M33 12V24" stroke-width="6"/></svg>Piano</button>
+            <button type="button" data-note="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22H30L43 11V35L30 25H4ZM14 25V34Q14 38 18 38H24Q28 38 28 34V25M16 22V15M21 22V15M26 22V15"/></svg>Trumpet</button>
+          </div>
+          <p class="guess-line" id="guess-line" aria-live="polite">Datatron has no memories yet, so it can't guess.</p>
+          <div class="memory" id="memory" aria-hidden="true"></div>
+          <button type="button" class="linkish" id="forget" hidden>Wipe its memory</button>
+        </div>
+        <p class="cap">Predictions come from patterns in old data.</p>
+      </article>
+
+      <article class="beat" data-mood="determined" data-say="LOAD..">
+        <p class="tale">So Datatron made a decision: it would learn exactly how data works, one piece at a time, and get the world running again. That's where you come in.</p>
+        <ol class="mission">
+          <li><a href="#lab-nlp" data-cell="nlp"><b>Guess my doodle</b><span>brings back the billboards</span></a></li>
+          <li><a href="#lab-genai" data-cell="genai"><b>Mix two emoji</b><span>brings back the cinema</span></a></li>
+          <li><a href="#lab-cv" data-cell="cv"><b>Show your hand</b><span>brings back the traffic lights</span></a></li>
+          <li><a href="#lab-nn" data-cell="nn"><b>Rewire a brain</b><span>brings back the power</span></a></li>
+        </ol>
+        <p class="cap">Four labs. One mission. Let's start.</p>
+      </article>
     </div>
-
-    <div class="card">
-      <span class="tag">Computer vision</span>
-      <h3>Show your hand</h3>
-      <p>Turn on your camera. Watch the computer figure out which hand you're holding up, and what shape it's making.</p>
-      <div class="btnrow">
-        <a class="btn primary" href="https://google-ai-edge.github.io/mediapipe-samples-web/#/vision/gesture_recognizer" target="_blank" rel="noopener">Try gesture reader &#8599;</a>
-        <button class="btn ghost" onclick="openModal('cv')">How does data help?</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <span class="tag">Neural networks</span>
-      <h3>Rewire a brain</h3>
-      <p>This computer "brain" learns by trial and error. Change its wiring and watch how fast it learns a new pattern.</p>
-      <div class="btnrow">
-        <a class="btn primary" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">Try TensorFlow Playground &#8599;</a>
-        <button class="btn ghost" onclick="openModal('nn')">How does data help?</button>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<!-- ================= CORE DIAGRAM ================= -->
-<section id="core">
-  <a class="section-next" href="#footer">Finish <span aria-hidden="true">&darr;</span></a>
-  <span class="eyebrow">Chapter three &mdash; the bigger picture</span>
-  <h2>Where data science shows up</h2>
-  <p class="intro">Datatron isn't the only one who needs data. It quietly runs in the background of almost every industry.</p>
+<!-- ================= CHAPTER TWO ================= -->
+<section id="dashboard" class="chapter">
+  <div class="wrap">
+    <header class="chapter-head wide">
+      <div>
+        <p class="chapter-no">Chapter two: Datatron's lab</p>
+        <h2>Four ways data comes alive</h2>
+      </div>
+      <p class="intro">Data isn't just numbers in a spreadsheet. It quietly shapes what you see online every day: what you're shown, what gets suggested, what gets recognized. Try each lab below and see it happen in real time.</p>
+    </header>
 
-  <div class="diagram-wrap">
-    <img class="diagram-image" src="diagram.png" alt="Diagram showing where data science is used across different industries">
+    <article class="lab" id="lab-nlp" data-lab="nlp">
+      <div class="lab-copy">
+        <p class="tag">Language</p>
+        <h3>Guess my doodle</h3>
+        <p>Draw something simple. Watch a computer guess what it is, in real time, using drawings made by other people.</p>
+        <p class="status"></p>
+        <details><summary>How does data help?</summary>
+          <p><b>How does the computer guess your drawing?</b> Before today, this computer looked at millions of drawings people made of the same objects. It learned the common shapes, lines, and patterns for a 'cat' or a 'tree'. When you draw, it compares your lines to everything it has already seen and picks its best guess. More past drawings means better guesses.</p>
+        </details>
+        <a class="btn" href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">Try the real thing: Quick, Draw! <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="bench">
+        <div class="bench-screen">
+          <div class="pad-wrap">
+            <canvas id="pad" role="img" aria-label="Drawing pad"></canvas>
+            <p class="pad-hint" id="pad-hint">Draw a heart, star, house, fish, circle, square, triangle or lightning bolt</p>
+          </div>
+          <div class="readout">
+            <p class="verdict" id="doodle-verdict" aria-live="polite">Waiting for a drawing</p>
+            <div id="doodle-bars"></div>
+            <div class="teach" id="teach" hidden>
+              <p>Wrong? Teach it. This was a…</p>
+              <div class="chips" id="teach-chips"></div>
+            </div>
+            <p class="small" id="seen"></p>
+          </div>
+        </div>
+        <div class="bench-controls">
+          <button type="button" class="key" id="pad-demo">Draw one for me</button>
+          <button type="button" class="key" id="pad-clear">Clear</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="lab flip" id="lab-genai" data-lab="genai">
+      <div class="lab-copy">
+        <p class="tag">Generative AI</p>
+        <h3>Mix two emoji</h3>
+        <p>Pick two emoji that have nothing in common. Watch the computer blend them into something brand new.</p>
+        <p class="status"></p>
+        <details><summary>How does data help?</summary>
+          <p><b>How does the computer mix two emoji?</b> Every emoji is stored as numbers that describe its shape, color, and style. When you pick two emoji, the computer blends their numbers together and draws a brand new image from that blend. It isn't copying and pasting, it's creating something new from data it already understands.</p>
+        </details>
+        <a class="btn" href="https://www.google.com/search?q=google+emoji+kitchen" target="_blank" rel="noopener">Try the real thing: Emoji Kitchen <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="bench">
+        <div class="bench-screen">
+          <div class="mix-face" id="mix-face"></div>
+          <div class="readout">
+            <p class="verdict" id="mix-name" aria-live="polite"></p>
+            <div class="dna" id="dna"></div>
+          </div>
+        </div>
+        <div class="bench-controls stack">
+          <div class="face-row" id="faces-a" role="group" aria-label="First emoji"></div>
+          <label class="slide"><span>First</span><input type="range" id="mix" min="0" max="100" value="0" aria-label="Blend between the two emoji"><span>Second</span></label>
+          <div class="face-row" id="faces-b" role="group" aria-label="Second emoji"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="lab" id="lab-cv" data-lab="cv">
+      <div class="lab-copy">
+        <p class="tag">Computer vision</p>
+        <h3>Show your hand</h3>
+        <p>First, see a hand the way a camera does. Then open the gesture reader, turn on your camera, and watch the computer figure out which hand you're holding up, and what shape it's making.</p>
+        <p class="status"></p>
+        <details><summary>How does data help?</summary>
+          <p><b>How does the camera read your hand?</b> A camera doesn't see a 'hand', it sees a grid of tiny colored dots called pixels. The computer was trained on thousands of hand photos, so it knows what patterns of pixels usually mean 'finger', 'palm', or 'thumb'. It uses that training to find your hand in the picture right now.</p>
+        </details>
+        <a class="btn" href="https://google-ai-edge.github.io/mediapipe-samples-web/#/vision/gesture_recognizer" target="_blank" rel="noopener">Try the real thing: gesture reader <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="bench">
+        <div class="bench-screen">
+          <div class="square"><canvas id="eye" role="img" aria-label="A hand shown as a grid of pixels"></canvas></div>
+          <div class="readout">
+            <p class="verdict" id="eye-verdict" aria-live="polite"></p>
+            <div id="eye-bars"></div>
+            <p class="small" id="eye-note"></p>
+          </div>
+        </div>
+        <div class="bench-controls stack">
+          <label class="slide"><span>Blurry</span><input type="range" id="pixels" min="4" max="40" value="5" aria-label="Number of pixels the computer gets"><span>Sharp</span></label>
+          <div class="keys" id="hands" role="group" aria-label="Hand shape"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="lab flip" id="lab-nn" data-lab="nn">
+      <div class="lab-copy">
+        <p class="tag">Neural networks</p>
+        <h3>Rewire a brain</h3>
+        <p>This computer "brain" learns by trial and error. Change its wiring and watch how fast it learns a new pattern.</p>
+        <p class="status"></p>
+        <details><summary>How does data help?</summary>
+          <p><b>How does the computer learn a new pattern?</b> Inside this tool is a tiny web of switches called neurons, arranged in layers. Each one looks at a piece of data and passes a signal to the next layer. When you change the wiring, you change how those signals travel, and you can watch the computer get better at sorting the data with every pass.</p>
+        </details>
+        <a class="btn" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">Try the real thing: TensorFlow Playground <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <div class="bench">
+        <div class="bench-screen">
+          <div class="square"><canvas id="field" role="img" aria-label="Dots in two colors, with the brain's guess painted behind them"></canvas></div>
+          <div class="readout">
+            <p class="verdict" id="nn-verdict"></p>
+            <svg id="wires" viewBox="0 0 240 190" role="img" aria-label="The brain's wiring"></svg>
+            <p class="small" id="nn-note"></p>
+          </div>
+        </div>
+        <div class="bench-controls">
+          <button type="button" class="key go" id="train">Start learning</button>
+          <div class="stepper"><button type="button" class="key" id="less" aria-label="Remove a neuron">&minus;</button><output id="count"></output><button type="button" class="key" id="more" aria-label="Add a neuron">+</button></div>
+          <button type="button" class="key" id="pattern">New pattern</button>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<footer id="footer">
-  <svg class="bot" style="width:70px;" viewBox="0 0 200 240" role="img" aria-label="Datatron waving">
-    <ellipse class="bot-outline bot-body" cx="100" cy="70" rx="42" ry="36"/>
-    <circle cx="80" cy="65" r="5" fill="#2B2A3D"/>
-    <circle cx="120" cy="65" r="5" fill="#2B2A3D"/>
-    <path class="bot-outline" d="M78 88 q22 14 44 0" fill="none"/>
-    <path class="bot-outline bot-body" d="M55 105 q45 -18 90 0 q10 70 -45 100 q-55 -30 -45 -100 Z"/>
-    <ellipse class="bot-outline bot-body" cx="40" cy="150" rx="14" ry="34" transform="rotate(-45 40 150)"/>
-    <ellipse class="bot-outline bot-body" cx="160" cy="150" rx="14" ry="34" transform="rotate(18 160 150)"/>
-  </svg>
-  <p>Data is back on &mdash; thanks to you. Datatron says thank you.</p>
+<!-- ================= CHAPTER THREE ================= -->
+<section id="core" class="chapter">
+  <div class="nightfall" aria-hidden="true"></div>
+  <div class="wrap core-grid">
+    <div class="core-copy">
+      <header class="chapter-head">
+        <p class="chapter-no">Chapter three: the bigger picture</p>
+        <h2>Where data science shows up</h2>
+        <p class="intro">Datatron isn't the only one who needs data. It quietly runs in the background of almost every industry. Pick one to plug it in.</p>
+      </header>
+      <div class="fact" aria-live="polite">
+        <h3 id="fact-title"></h3>
+        <p id="fact-text"></p>
+      </div>
+      <p class="plugged" id="plugged"></p>
+    </div>
+    <div class="web" id="web">
+      <svg class="cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="tron" id="core-tron" data-tron="wink" data-say="DATA"></div>
+    </div>
+    <noscript><img src="diagram.png" alt="Diagram showing where data science is used across different industries"></noscript>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= THE END ================= -->
+<footer id="ending" class="chapter">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="end-copy">
+    <h2 id="end-title">Data is back on, thanks to you.</h2>
+    <p id="end-text">Datatron says thank you.</p>
+    <div class="end-actions">
+      <a class="btn dark" id="end-next" href="#dashboard" hidden></a>
+      <button class="btn" type="button" id="restart">Start the story again</button>
+    </div>
+  </div>
+  <div class="scene day">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="town" data-town></div>
+    <div class="tron hero-tron" id="end-tron" data-tron="wave" data-say="THANKS"></div>
+  </div>
 </footer>
 
-<!-- ================= MODAL ================= -->
-<div class="overlay" id="overlay">
-  <div class="modal">
-    <button class="close" onclick="closeModal()">&times;</button>
-    <span class="tag" id="modal-tag">Module</span>
-    <h3 id="modal-title">Title</h3>
-    <p id="modal-body">Body</p>
-  </div>
-</div>
+<!-- Stars: painted above the section colours, below all content -->
+<canvas id="stars" aria-hidden="true"></canvas>
 
 <script src="script.js"></script>
-
 </body>
 </html>
